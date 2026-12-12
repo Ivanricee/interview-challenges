@@ -1,6 +1,6 @@
-import type {Product} from "./types";
+import type { Product } from "./types";
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import api from "./api";
 
@@ -9,22 +9,32 @@ function App() {
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
-    api.search(query);
+    //console.log({ query });
+    api.search(query).then(setProducts);
   }, [query]);
 
   return (
     <main>
       <h1>Tienda digitaloncy</h1>
-      <input name="text" placeholder="tv" type="text" onChange={(e) => setQuery(e.target)} />
-      <ul>
-        {products.map((product) => (
-          <li key={product.id}>
-            <h4>{product.title}</h4>
-            <p>{product.description}</p>
-            <span>$ {product.price}</span>
-          </li>
-        ))}
-      </ul>
+      <input
+        name="text"
+        placeholder="tv"
+        type="text"
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      {products.length === 0 && query.length === 0 ? (
+        <p>Cargando...</p>
+      ) : (
+        <ul>
+          {products.map((product) => (
+            <li key={product.id} className={product.price <= 100 ? "sale" : ""}>
+              <h4>{product.title}</h4>
+              <p>{product.description}</p>
+              <span>$ {product.price}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }

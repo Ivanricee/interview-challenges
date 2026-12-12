@@ -1,4 +1,4 @@
-import {Product} from "./types";
+import { Product } from "./types";
 
 const PRODUCTS: Product[] = [
   {
@@ -38,10 +38,14 @@ const api = {
     let results = PRODUCTS;
 
     if (query) {
+      console.log("api", query);
       results = results.filter((product) => {
-        return product.title.includes(query);
+        return product.title
+          .toLocaleLowerCase()
+          .includes(query.toLocaleLowerCase());
       });
     }
+    console.log({ results });
 
     return new Promise((resolve) => setTimeout(() => resolve(results), 1000));
   },

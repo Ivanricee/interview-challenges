@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useState, useTransition } from "react";
+import { useDeferredValue, useEffect, useState } from "react";
 
 import api from "./api";
 import { User } from "./types";
@@ -9,7 +9,7 @@ function App() {
   const deferredQuery = useDeferredValue(query);
   const isPending = deferredQuery !== query;
   const matches = users.filter((user) => {
-    return user.name.toUpperCase().includes(query.toLocaleUpperCase());
+    return user.name.toUpperCase().includes(query.toUpperCase());
   });
 
   useEffect(() => {
